@@ -2,7 +2,6 @@
 
 The original Java console application that this project started from—built to practice file I/O, timing, and word-by-word string comparison in the terminal.
 
-**Live Web Version:** [https://YOUR-USERNAME.github.io/typing-speed-test/](https://YOUR-USERNAME.github.io/typing-speed-test/) · **Main Repo:** [Back to Web App README](../README.md)
 
 ## Folder Structure
 
