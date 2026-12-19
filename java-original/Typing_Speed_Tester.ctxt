@@ -1,0 +1,15 @@
+#BlueJ class context
+comment0.target=Typing_Speed_Tester
+comment1.params=
+comment1.target=boolean\ ParagraphExtractor()
+comment2.params=os\ ts
+comment2.target=int\ calculateErrors(java.lang.String,\ java.lang.String)
+comment3.params=os\ ts
+comment3.target=void\ compareTexts(java.lang.String,\ java.lang.String)
+comment4.params=
+comment4.target=void\ TST()
+comment5.params=
+comment5.target=void\ run()
+comment6.params=args
+comment6.target=void\ main(java.lang.String[])
+numComments=7
