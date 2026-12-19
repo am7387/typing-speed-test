@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header focus-dim">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <span class="mark-primary"></span>
+                    <span class="mark-opposite"></span>
+                </div>
+                <div class="brand-text">
+                    <h1>Typing Speed Test</h1>
+                    <p class="subtitle">Precision typing benchmark</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="rounds-pill" title="Completed rounds saved in this browser">
+                    <span class="rounds-label">Rounds</span>
+                    <span class="rounds-value" id="rounds-count">0</span>
+                </div>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Switch Light / Dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <section class="telemetry-bar focus-dim" aria-label="Live typing telemetry">
+            <div class="stat-cell">
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="stat-time">0.0s</span>
+            </div>
+            <div class="stat-cell">
+                <span class="stat-label">WPM</span>
+                <span class="stat-value" id="stat-wpm">0.00</span>
+            </div>
+            <div class="stat-cell">
+                <span class="stat-label">Accuracy</span>
+                <span class="stat-value" id="stat-accuracy">0.00%</span>
+            </div>
+            <div class="stat-cell">
+                <span class="stat-label">Errors</span>
+                <span class="stat-value" id="stat-errors">0</span>
+            </div>
+            <div class="stat-cell stat-best">
+                <span class="stat-label">Best WPM</span>
+                <span class="stat-value" id="stat-best-wpm">0.00</span>
+            </div>
+        </section>
+
+        <section class="stage-card" id="stage-card">
+            <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-bar"></div>
+            </div>
+
+            <div class="stage-topbar focus-dim">
+                <span class="passage-counter" id="passage-counter">PASSAGE 01 / 10</span>
+                <div class="status-indicator">
+                    <span class="status-dot" id="status-dot"></span>
+                    <span class="status-text" id="status-text">Ready — start typing</span>
+                </div>
+            </div>
+
+            <div class="typing-stage" id="typing-stage" tabindex="0" role="group" aria-label="Typing passage area">
+                <div id="paragraph-display" class="paragraph-display" aria-live="off">
+                    <span id="caret" class="caret" aria-hidden="true"></span>
+                </div>
+
+                <textarea
+                    id="typing-input"
+                    class="hidden-input"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    aria-label="Type the displayed passage here"
+                ></textarea>
+
+                <div class="focus-cue" id="focus-cue">Click anywhere here to focus &amp; type</div>
+            </div>
+
+            <div class="stage-controls focus-dim">
+                <div class="btn-group">
+                    <button id="finish-btn" class="btn btn-primary" type="button">Finish Test</button>
+                    <button id="restart-btn" class="btn btn-ghost" type="button">Restart</button>
+                    <button id="new-btn" class="btn btn-ghost" type="button">New Paragraph</button>
+                </div>
+                <span class="stage-hint">Timer starts on first keystroke</span>
+            </div>
+        </section>
+
+        <section id="results-panel" class="results-panel hidden" aria-live="polite">
+            <div class="results-header">
+                <div>
+                    <span class="section-eyebrow">Session Summary</span>
+                    <h2>Round Results</h2>
+                </div>
+                <span id="high-score-banner" class="pb-badge hidden">New Personal Best!</span>
+            </div>
+
+            <div id="guard-banner" class="guard-banner hidden" role="alert">
+                <span class="guard-dot" aria-hidden="true"></span>
+                <p id="guard-text"></p>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-hero">
+                    <span class="result-label">Actual WPM</span>
+                    <span class="result-big" id="res-actual-wpm">0.00</span>
+                    <span class="result-sub">Correct characters only</span>
+                </div>
+
+                <div class="result-raw">
+                    <span class="result-label">Raw WPM</span>
+                    <span class="result-mid" id="res-raw-wpm">0.00</span>
+                    <span class="result-note">Keystroke speed only &mdash; typing gibberish doesn&rsquo;t reflect actual WPM.</span>
+                </div>
+
+                <div class="result-mini-grid">
+                    <div class="result-mini">
+                        <span class="result-label">Accuracy</span>
+                        <span class="result-val" id="res-accuracy">0.00%</span>
+                    </div>
+                    <div class="result-mini">
+                        <span class="result-label">Time</span>
+                        <span class="result-val" id="res-time">0.0s</span>
+                    </div>
+                    <div class="result-mini">
+                        <span class="result-label">Errors</span>
+                        <span class="result-val" id="res-errors">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-section">
+                <div class="comparison-header">
+                    <h3>Detailed Comparison</h3>
+                    <div class="comparison-legend" aria-label="Color legend">
+                        <span class="legend-item"><i class="swatch swatch-correct"></i>Correct</span>
+                        <span class="legend-item"><i class="swatch swatch-mismatch"></i>Mismatched</span>
+                        <span class="legend-item"><i class="swatch swatch-extra"></i>Extra</span>
+                        <span class="legend-item"><i class="swatch swatch-skipped"></i>Skipped</span>
+                    </div>
+                </div>
+                <p class="comparison-tip">Hover over red or faded characters to inspect what was expected.</p>
+                <div id="comparison-output" class="comparison-output"></div>
+            </div>
+
+            <div class="results-actions">
+                <button id="try-again-btn" class="btn btn-primary" type="button">Try Another Paragraph</button>
+                <button id="retry-same-btn" class="btn btn-ghost" type="button">Retry Same Paragraph</button>
+            </div>
+        </section>
+
+        <footer class="footer focus-dim">
+            <span><kbd>Enter</kbd> Finish</span>
+            <span class="sep">&middot;</span>
+            <span><kbd>Esc</kbd> Restart</span>
+            <span class="sep">&middot;</span>
+            <span><kbd>Tab</kbd> New Paragraph</span>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
