@@ -2,7 +2,7 @@
 
 A minimal, responsive typing speed benchmark built with pure HTML, CSS, and JavaScript—evolved from my original Java console application.
 
-**Live Demo:** [https://YOUR-USERNAME.github.io/typing-speed-test/](https://YOUR-USERNAME.github.io/typing-speed-test/)
+**Live Demo:** https://am7387.github.io/typing-speed-test/
 
 ## Repository Structure
 
